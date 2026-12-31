@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hangi Dil?</title>
+<meta name="claude:search" content="Bir kelimenin hangi dilde olduğunu tahmin etme oyunu. Dört seçenekten birine dokunulur, puan ve seri takip edilir. Toz pembe zemin, açık kum rengi kartlar ve mint yeşili vurgular, telefon ve bilgisayarda çalışır. Dil tahmin oyunu, language guessing quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Lora:wght@400;600&family=Noto+Serif:wght@700&family=Noto+Serif+JP:wght@700&family=Noto+Serif+KR:wght@700&family=Noto+Serif+SC:wght@700&family=Noto+Naskh+Arabic:wght@700&display=swap">
+<style>
+  :root{color-scheme:light;--pembe:#d8a7ad;--kum:#f4e8d3;--kum-koyu:#e3d0b0;--mint:#9fdfc4;--ink:#4a2430;--ok:#1d6b4f;--no:#a32d3b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--pembe) url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22180%22%20height%3D%22180%22%20viewBox%3D%220%200%20180%20180%22%20fill%3D%22none%22%20stroke%3D%22%238c4a57%22%20stroke-opacity%3D%22.22%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M16%2018h44a8%208%200%200%201%208%208v24a8%208%200%200%201-8%208H36l-12%2011V58h-8a8%208%200%200%201-8-8V26a8%208%200%200%201%208-8z%22/%3E%3Cpath%20d%3D%22M112%20104h44a8%208%200%200%201%208%208v24a8%208%200%200%201-8%208h-8v11l-12-11h-24a8%208%200%200%201-8-8v-24a8%208%200%200%201%208-8z%22/%3E%3Cg%20stroke%3D%22none%22%20fill%3D%22%238c4a57%22%20fill-opacity%3D%22.24%22%20font-family%3D%22sans-serif%22%20font-size%3D%2224%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%2238%22%20y%3D%2247%22%3EA%3C/text%3E%3Ctext%20x%3D%22134%22%20y%3D%22133%22%3E%E3%81%82%3C/text%3E%3Ctext%20x%3D%22118%22%20y%3D%2242%22%3E%C3%B1%3C/text%3E%3Ctext%20x%3D%2246%22%20y%3D%22128%22%3E%CE%A9%3C/text%3E%3Ctext%20x%3D%22160%22%20y%3D%2276%22%3E%C3%A7%3C/text%3E%3Ctext%20x%3D%2286%22%20y%3D%2292%22%3E%D1%8F%3C/text%3E%3Ctext%20x%3D%2280%22%20y%3D%22166%22%3E%C3%9F%3C/text%3E%3C/g%3E%3C/svg%3E");color:var(--ink);font-family:Lora,Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:16px}
+  main{width:100%;max-width:520px;text-align:center}
+  header{background:var(--kum);border-radius:24px;padding:12px;margin-bottom:16px}
+  h1{display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(2rem,9vw,3rem);margin-bottom:4px}
+  .ikon{width:1.15em;height:1.15em;flex:none;vertical-align:-.22em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  h1 .ikon{width:1em;height:1em}
+  .card{background:var(--kum);border-radius:24px;padding:20px;box-shadow:0 8px 24px rgba(74,36,48,.2)}
+  .ust{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:.95rem}
+  .cubuk{height:10px;background:var(--kum-koyu);border-radius:9px;margin:12px 0;overflow:hidden}
+  .cubuk div{height:100%;width:0;background:var(--mint);transition:width .3s}
+  #kelime{font-size:clamp(2rem,10vw,3.2rem);font-weight:700;padding:28px 0;overflow-wrap:anywhere}
+  .secenekler{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  button{font:inherit;font-weight:600;font-size:1.05rem;min-height:56px;border-radius:16px;border:2px solid var(--kum-koyu);background:#fbf5ea;color:var(--ink);cursor:pointer;touch-action:manipulation}
+  button:hover:not(:disabled){border-color:var(--ink)}
+  button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  button:disabled{cursor:default}
+  button.dogru{background:var(--ok);border-color:var(--ok);color:#fff}
+  button.yanlis{background:var(--no);border-color:var(--no);color:#fff}
+  .ana{width:100%;background:var(--mint);border-color:var(--mint);margin-top:12px}
+  .ana:hover:not(:disabled){background:#83d2b2}
+  #mesaj{min-height:3.2em;margin-top:14px;line-height:1.5}
+  #son p{margin:12px 0;font-size:1.15rem}
+  #puanBuyuk{font-size:4rem;font-weight:800}
+  h1,#puanBuyuk{font-family:"Playfair Display",Georgia,serif}
+  #kelime{font-family:"Noto Serif",Georgia,serif;line-height:1.4}
+  #kelime:lang(ja){font-family:"Noto Serif JP",serif}
+  #kelime:lang(ko){font-family:"Noto Serif KR",serif}
+  #kelime:lang(zh-CN){font-family:"Noto Serif SC",serif}
+  #kelime:lang(ar){font-family:"Noto Naskh Arabic",serif}
+  #ses{min-height:44px;margin-top:8px;padding:0 16px;font-size:.95rem;border-radius:22px}
+  [hidden]{display:none!important}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" hidden><symbol id="dunya" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.500 3 15.500 0 18M12 3c-3 2.500-3 15.500 0 18"/></symbol><symbol id="yildiz" viewBox="0 0 24 24"><path d="M12 3l2.700 5.600 6.100.800-4.500 4.300 1.100 6.100-5.400-3-5.400 3 1.100-6.100-4.500-4.300 6.100-.800z"/></symbol><symbol id="alev" viewBox="0 0 24 24"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3.500 2-4.500 0 2 1 3 2 3 0-4 0-6 2-9.500z"/></symbol><symbol id="dogru" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol><symbol id="yanlis" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="ok" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol><symbol id="kupa" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 4 3 4M17 6h3c0 3-1 4-3 4M12 14v5M8 20h8"/></symbol><symbol id="hoparlor" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></symbol><symbol id="sessiz" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.500 9.500l5 5M21.500 9.500l-5 5"/></symbol><symbol id="yenile" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.500-5.800M19 3v4h-4"/></symbol></svg>
+<main>
+  <header>
+    <h1><svg class="ikon" aria-hidden="true"><use href="#dunya"/></svg> Hangi Dil?</h1>
+    <p>Kelimeye bak, dilini bil!</p>
+    <button type="button" id="ses" aria-pressed="true"></button>
+  </header>
+
+  <section class="card" id="oyun">
+    <div class="ust">
+      <span id="soruNo"></span>
+      <span id="puan"></span>
+      <span id="seri"></span>
+    </div>
+    <div class="cubuk"><div id="ilerleme"></div></div>
+    <div id="kelime"></div>
+    <div class="secenekler" id="secenekler"></div>
+    <div id="mesaj" aria-live="polite"></div>
+    <button class="ana" id="ileri" hidden></button>
+  </section>
+
+  <section class="card" id="son" hidden>
+    <p>Oyun bitti!</p>
+    <div id="puanBuyuk"></div>
+    <p id="yorum"></p>
+    <p id="rekor"></p>
+    <button class="ana" id="tekrar"><svg class="ikon" aria-hidden="true"><use href="#yenile"/></svg> Tekrar oyna</button>
+  </section>
+</main>
+
+<script>
+// Her dil: [kelime, Türkçe anlamı]. Yeni kelime eklemek için listeye yaz.
+const DILLER = {
+  "İngilizce": {kod:"en", kelimeler:[["butterfly","kelebek"],["squirrel","sincap"],["knowledge","bilgi"],["thought","düşünce"]]},
+  "İspanyolca": {kod:"es", kelimeler:[["mariposa","kelebek"],["ventana","pencere"],["zapato","ayakkabı"],["cuchillo","bıçak"]]},
+  "Fransızca": {kod:"fr", kelimeler:[["papillon","kelebek"],["fromage","peynir"],["écureuil","sincap"],["aujourd'hui","bugün"]]},
+  "Almanca": {kod:"de", kelimeler:[["Schmetterling","kelebek"],["Eichhörnchen","sincap"],["Zahnbürste","diş fırçası"],["Wissenschaft","bilim"]]},
+  "İtalyanca": {kod:"it", kelimeler:[["farfalla","kelebek"],["formaggio","peynir"],["ragazzo","erkek çocuk"],["grazie","teşekkürler"]]},
+  "Portekizce": {kod:"pt", kelimeler:[["borboleta","kelebek"],["coração","kalp"],["amanhã","yarın"],["obrigado","teşekkürler"]]},
+  "Hollandaca": {kod:"nl", kelimeler:[["vlinder","kelebek"],["gezellig","samimi, keyifli"],["ziekenhuis","hastane"],["eekhoorn","sincap"]]},
+  "İsveççe": {kod:"sv", kelimeler:[["fjäril","kelebek"],["smultron","yaban çileği"],["sjuksköterska","hemşire"],["ögonblick","an"]]},
+  "Lehçe": {kod:"pl", kelimeler:[["dziękuję","teşekkür ederim"],["szczęście","mutluluk"],["źrebię","tay"]]},
+  "Fince": {kod:"fi", kelimeler:[["perhonen","kelebek"],["kiitos","teşekkürler"],["jäätelö","dondurma"],["lentokone","uçak"]]},
+  "Macarca": {kod:"hu", kelimeler:[["pillangó","kelebek"],["köszönöm","teşekkür ederim"],["gyümölcs","meyve"],["egészség","sağlık"]]},
+  "Rusça": {kod:"ru", yazi:true, kelimeler:[["бабочка","kelebek"],["спасибо","teşekkürler"],["окно","pencere"]]},
+  "Yunanca": {kod:"el", yazi:true, kelimeler:[["πεταλούδα","kelebek"],["ευχαριστώ","teşekkürler"],["θάλασσα","deniz"]]},
+  "Arapça": {kod:"ar", yazi:true, kelimeler:[["فراشة","kelebek"],["شكرا","teşekkürler"],["قمر","ay"]]},
+  "Japonca": {kod:"ja", yazi:true, kelimeler:[["ちょうちょ","kelebek"],["ありがとう","teşekkürler"],["さくら","kiraz çiçeği"]]},
+  "Korece": {kod:"ko", yazi:true, kelimeler:[["나비","kelebek"],["고양이","kedi"],["바다","deniz"]]},
+  "Çince": {kod:"zh-CN", yazi:true, kelimeler:[["蝴蝶","kelebek"],["朋友","arkadaş"],["电脑","bilgisayar"]]}
+};
+const TUR = 10;
+const ikon = ad => `<svg class="ikon" aria-hidden="true"><use href="#${ad}"/></svg>`;
+const $ = id => document.getElementById(id);
+const karistir = d => { const a=[...d]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+
+let durum;
+
+// ---- Ses efektleri (Web Audio ile üretilir, ses dosyası gerekmez) ----
+let sesAcik = true, ac, cikis;
+try{ sesAcik = localStorage.getItem("hangiDilSes") !== "kapali"; }catch(e){}
+
+function sesHazirla(){
+  if(!sesAcik) return false;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC) return false;
+  if(!ac){
+    ac = new AC();
+    cikis = ac.createDynamicsCompressor();     // ses patlamasını önler
+    cikis.connect(ac.destination);
+  }
+  if(ac.state !== "running") ac.resume();
+  return true;
+}
+// Tek nota: hızlı giriş, yumuşak sönüm
+function nota(frekans, bas, sure, guc, tip="sine", bitis){
+  const t = ac.currentTime + bas, o = ac.createOscillator(), g = ac.createGain();
+  o.type = tip;
+  o.frequency.setValueAtTime(frekans, t);
+  if(bitis) o.frequency.exponentialRampToValueAtTime(bitis, t+sure);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(guc, t+0.008);
+  g.gain.exponentialRampToValueAtTime(0.0001, t+sure);
+  o.connect(g).connect(cikis);
+  o.start(t); o.stop(t+sure+0.02);
+}
+// Çan sesi: ana nota + uyumsuz üst sesler
+function can(f, bas, guc=0.22){
+  nota(f, bas, 0.9, guc);
+  nota(f*2.76, bas, 0.35, guc*0.3);
+  nota(f*5.4, bas, 0.12, guc*0.12);
+}
+// Filtrelenmiş gürültü: kağıt hışırtısı
+function hisirti(bas, sure, f1, f2, guc){
+  const t = ac.currentTime + bas, n = Math.floor(ac.sampleRate*sure);
+  const tampon = ac.createBuffer(1, n, ac.sampleRate), veri = tampon.getChannelData(0);
+  for(let i=0;i<n;i++) veri[i] = (Math.random()*2-1) * Math.sin(Math.PI*i/n);
+  const k = ac.createBufferSource(), s = ac.createBiquadFilter(), g = ac.createGain();
+  k.buffer = tampon; s.type = "bandpass"; s.Q.value = 0.8;
+  s.frequency.setValueAtTime(f1, t);
+  s.frequency.exponentialRampToValueAtTime(f2, t+sure);
+  g.gain.value = guc;
+  k.connect(s).connect(g).connect(cikis);
+  k.start(t);
+}
+const SESLER = {
+  dogru(){ can(784,0); can(1175,0.11); },
+  seri(){ can(784,0); can(988,0.09); can(1175,0.18); can(1568,0.27,0.18); },
+  yanlis(){ nota(220,0,0.22,0.3,"triangle",180); nota(165,0.16,0.4,0.3,"triangle",110); },
+  sayfa(){ hisirti(0,0.16,1200,4200,0.35); hisirti(0.1,0.14,3500,1800,0.22); },
+  basla(){ [523,659,784].forEach((f,i)=>can(f,i*0.08,0.16)); },
+  zafer(){ [523,659,784,1047].forEach((f,i)=>can(f,i*0.13)); [523,659,784].forEach(f=>can(f,0.62,0.14)); },
+  bitis(){ can(659,0,0.18); can(523,0.2,0.18); },
+  dokun(){ nota(900,0,0.07,0.2,"sine",500); }
+};
+function cal(ad){ try{ if(sesHazirla()) SESLER[ad](); }catch(e){} }
+
+function sesDugmesi(){
+  $("ses").innerHTML = ikon(sesAcik ? "hoparlor" : "sessiz") + (sesAcik ? " Ses açık" : " Ses kapalı");
+  $("ses").setAttribute("aria-pressed", sesAcik);
+}
+
+function yeniOyun(){
+  const hepsi = Object.entries(DILLER).flatMap(([dil,v]) => v.kelimeler.map(([kelime,anlam]) => ({dil,kelime,anlam})));
+  const sayac = {}, sorular = [];
+  for(const s of karistir(hepsi)){            // bir turda aynı dilden en fazla 1 kelime
+    if(!sayac[s.dil]){ sayac[s.dil]=1; sorular.push(s); }
+    if(sorular.length===TUR) break;
+  }
+  durum = {sorular, i:0, puan:0, seri:0, secim:null};
+  soruHazirla();
+}
+
+function soruHazirla(){
+  const soru = durum.sorular[durum.i];
+  const yazi = !!DILLER[soru.dil].yazi;       // yanlış şıklar aynı gruptan gelsin
+  const digerleri = Object.keys(DILLER).filter(d => d!==soru.dil && !!DILLER[d].yazi===yazi);
+  durum.siklar = karistir([soru.dil, ...karistir(digerleri).slice(0,3)]);
+  durum.secim = null;
+  ciz();
+}
+
+function ciz(){
+  const bitti = durum.i >= TUR;
+  $("oyun").hidden = bitti;
+  $("son").hidden = !bitti;
+  if(bitti) return sonuc();
+
+  const soru = durum.sorular[durum.i];
+  $("soruNo").textContent = `Soru ${durum.i+1}/${TUR}`;
+  $("puan").innerHTML = `${ikon("yildiz")} Puan: ${durum.puan}`;
+  $("seri").innerHTML = `${ikon("alev")} Seri: ${durum.seri}`;
+  $("ilerleme").style.width = `${(durum.i + (durum.secim?1:0))/TUR*100}%`;
+  $("kelime").textContent = soru.kelime;
+  $("kelime").lang = DILLER[soru.dil].kod;
+
+  $("secenekler").replaceChildren(...durum.siklar.map(dil => {
+    const b = document.createElement("button");
+    b.textContent = dil;
+    b.disabled = !!durum.secim;
+    if(durum.secim && dil===soru.dil){ b.className = "dogru"; b.insertAdjacentHTML("afterbegin", ikon("dogru")+" "); }
+    else if(durum.secim===dil){ b.className = "yanlis"; b.insertAdjacentHTML("afterbegin", ikon("yanlis")+" "); }
+    b.onclick = () => cevapla(dil);
+    return b;
+  }));
+
+  $("mesaj").textContent = !durum.secim ? "" :
+    (durum.secim===soru.dil ? "Doğru! " : `Olmadı, doğru cevap ${soru.dil}. `) + `“${soru.kelime}” = ${soru.anlam}`;
+  $("ileri").hidden = !durum.secim;
+  $("ileri").innerHTML = (durum.i===TUR-1 ? "Sonucu gör " : "Sonraki kelime ") + ikon("ok");
+}
+
+function cevapla(dil){
+  if(durum.secim) return;
+  durum.secim = dil;
+  if(dil===durum.sorular[durum.i].dil){ durum.puan++; durum.seri++; }
+  else durum.seri = 0;
+  cal(dil!==durum.sorular[durum.i].dil ? "yanlis" : durum.seri>=3 ? "seri" : "dogru");
+  ciz();
+}
+
+function ileri(){
+  durum.i++;
+  if(durum.i < TUR){ cal("sayfa"); soruHazirla(); }
+  else { cal(durum.puan>=6 ? "zafer" : "bitis"); ciz(); }
+}
+
+function sonuc(){
+  let rekor = durum.puan;
+  try{
+    rekor = Math.max(rekor, Number(localStorage.getItem("hangiDilRekor"))||0);
+    localStorage.setItem("hangiDilRekor", rekor);
+  }catch(e){}
+  $("puanBuyuk").textContent = `${durum.puan}/${TUR}`;
+  $("yorum").innerHTML = durum.puan>=9 ? ikon("kupa")+" Dil ustasısın!" : durum.puan>=6 ? ikon("yildiz")+" Çok iyi!" : ikon("alev")+" Güzel deneme, bir daha!";
+  $("rekor").textContent = `En iyi skorun: ${rekor}/${TUR}`;
+}
+
+$("ileri").onclick = ileri;
+$("tekrar").onclick = () => { cal("basla"); yeniOyun(); };
+$("ses").onclick = () => {
+  sesAcik = !sesAcik;
+  try{ localStorage.setItem("hangiDilSes", sesAcik ? "acik" : "kapali"); }catch(e){}
+  sesDugmesi();
+  cal("dokun");
+};
+sesDugmesi();
+addEventListener("keydown", e => {             // bilgisayarda 1-4 tuşları
+  const n = Number(e.key);
+  if(n>=1 && n<=4 && durum.i<TUR) cevapla(durum.siklar[n-1]);
+});
+
+function basla(kayit){
+  if(kayit && kayit.sorular){ durum = kayit; ciz(); } else yeniOyun();
+}
+window.claude?.hot?.snapshot(() => durum);
+window.claude?.hot?.ready ? window.claude.hot.ready(basla) : basla(window.claude?.hot?.data);
+</script>
+</body>
+</html>
